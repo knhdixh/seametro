@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sea Metro — the world's container shipping network as a metro map</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg id="map" role="img" aria-label="Schematic metro map of the world's container shipping services"></svg>
+
+<header id="chrome">
+  <div class="brand">
+    <h1>Sea Metro</h1>
+    <p class="subtitle">The world's container shipping network, drawn as a metro map</p>
+  </div>
+
+  <div class="search-row">
+    <input id="search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search a port…" aria-label="Search for a port">
+    <span class="search-hint" aria-hidden="true">↵</span>
+  </div>
+
+  <div class="btn-row">
+    <button id="view-toggle" class="btn" type="button" aria-pressed="false">Metro ⇄ Geographic</button>
+    <button id="reopen-all" class="btn danger tiny" type="button" hidden>Reopen all</button>
+  </div>
+
+  <section id="legend" class="legend" aria-label="Shipping lines">
+    <button id="legend-toggle" class="legend-toggle" type="button" aria-expanded="true">
+      <span>Lines</span><span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <ul id="legend-list"></ul>
+  </section>
+</header>
+
+<aside id="panel" class="panel" aria-hidden="true" aria-label="Details">
+  <button id="panel-close" class="panel-close" type="button" aria-label="Close details">×</button>
+  <div id="panel-body" class="panel-body"></div>
+</aside>
+
+<footer id="foot">Ship movement is simulated, not live AIS.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
